@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopee API Watcher</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>API Watcher</h1>
+        <p>เฉพาะ Fetch/XHR endpoint • ไม่เก็บ cookies</p>
+      </div>
+      <span id="total" class="total">0</span>
+    </header>
+
+    <section class="account-card">
+      <span class="account-label">บัญชีที่แสดงบนหน้า Creator</span>
+      <strong id="account-name">กำลังตรวจหา...</strong>
+    </section>
+
+    <div class="toolbar">
+      <button id="refresh" type="button">โหลดใหม่</button>
+      <button id="clear" type="button" class="secondary">ล้างรายการ</button>
+    </div>
+
+    <p id="empty" class="empty">ยังไม่พบ API — เปิดหรือรีเฟรชหน้า Shopee Creator</p>
+    <main id="request-list" aria-live="polite"></main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

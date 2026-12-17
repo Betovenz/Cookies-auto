@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t d">
+  <title id="t">Shopee Cookie Copier</title>
+  <desc id="d">A cookie in a Shopee-orange rounded square</desc>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7337"/>
+      <stop offset="1" stop-color="#ee4d2d"/>
+    </linearGradient>
+    <radialGradient id="ck" cx="26" cy="24" r="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2c893"/>
+      <stop offset="1" stop-color="#d99a52"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bg)"/>
+  <circle cx="32" cy="33" r="19" fill="url(#ck)" stroke="#c07f38" stroke-width="1.5"/>
+  <circle cx="25" cy="27" r="3" fill="#6b3f1d"/>
+  <circle cx="39" cy="26" r="2.4" fill="#6b3f1d"/>
+  <circle cx="34" cy="37" r="2.8" fill="#6b3f1d"/>
+  <circle cx="24" cy="39" r="2.1" fill="#6b3f1d"/>
+  <circle cx="42" cy="35" r="1.9" fill="#6b3f1d"/>
+  <circle cx="31" cy="24" r="1.5" fill="#8a5a2d"/>
+</svg>

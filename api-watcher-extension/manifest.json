@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Shopee Creator API Watcher",
+  "version": "1.0.0",
+  "description": "Shows Fetch/XHR endpoint names without collecting cookies, headers, bodies, or query strings.",
+  "permissions": ["storage", "webRequest"],
+  "host_permissions": ["https://*.shopee.co.th/*"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://creator.shopee.co.th/*"],
+      "js": ["account-reader.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Shopee API Watcher",
+    "default_popup": "popup.html"
+  }
+}

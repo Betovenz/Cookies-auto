@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #18212f;
+  background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 520px;
+  min-height: 220px;
+  max-height: 600px;
+  margin: 0;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+header p {
+  margin: 3px 0 0;
+  color: #667085;
+  font-size: 12px;
+}
+
+.total {
+  min-width: 38px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #175cd3;
+  background: #eff8ff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 11px 12px;
+  border: 1px solid #fedf89;
+  border-radius: 9px;
+  background: #fffaeb;
+}
+
+.account-label {
+  color: #7a2e0e;
+  font-size: 12px;
+}
+
+#account-name {
+  overflow-wrap: anywhere;
+  color: #93370d;
+  text-align: right;
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 13px;
+  color: white;
+  background: #2563eb;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: #344054;
+  background: #e9edf3;
+}
+
+.empty {
+  margin: 24px 4px;
+  color: #667085;
+  text-align: center;
+  font-size: 13px;
+}
+
+.request {
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e1e5ec;
+  border-radius: 9px;
+  background: white;
+}
+
+.request-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.method {
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #067647;
+  background: #ecfdf3;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.meta {
+  color: #667085;
+  font-size: 11px;
+}
+
+.endpoint {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #1d2939;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+}

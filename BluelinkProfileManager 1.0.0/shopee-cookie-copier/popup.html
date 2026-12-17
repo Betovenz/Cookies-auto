@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopee Cookie Copier</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <img class="logo" src="icons/icon48.png" alt="" />
+        <div class="head-text">
+          <h1>Copy Shopee Cookies</h1>
+          <p id="page" class="page">กำลังตรวจสอบแท็บปัจจุบัน…</p>
+        </div>
+      </header>
+
+      <div class="seg" role="group" aria-label="รูปแบบข้อมูล">
+        <button type="button" class="seg-btn active" data-format="header">Header</button>
+        <button type="button" class="seg-btn" data-format="json">JSON</button>
+        <button type="button" class="seg-btn" data-format="netscape">Netscape</button>
+      </div>
+
+      <button id="copy" class="copy" type="button" disabled>คัดลอก Cookies</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="sync-status" class="sync-status" role="status">ยังไม่ได้ส่งข้อมูลเข้าโปรแกรม</div>
+
+      <p class="warning">
+        Cookies อาจใช้เข้าสู่ระบบแทนคุณได้ อย่าส่งให้ผู้อื่นหรือวางในเว็บไซต์ที่ไม่ไว้ใจ
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

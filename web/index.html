@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Bluelink Profile Manager 1.0.0</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="auth-pending">
+    <div id="titlebar" class="titlebar" role="presentation">
+      <img class="titlebar-icon" src="/logo.svg" alt="">
+      <span class="titlebar-title">Bluelink Profile Manager 1.0.0</span>
+      <div class="titlebar-controls">
+        <button id="win-min" class="titlebar-btn" type="button" title="ย่อ" aria-label="ย่อหน้าต่าง">
+          <svg width="11" height="11" aria-hidden="true"><line x1="1" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button id="win-max" class="titlebar-btn" type="button" title="ขยาย" aria-label="ขยายหน้าต่าง">
+          <svg width="11" height="11" aria-hidden="true"><rect x="1.5" y="1.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button id="win-close" class="titlebar-btn titlebar-close" type="button" title="ปิด" aria-label="ปิดหน้าต่าง">
+          <svg width="11" height="11" aria-hidden="true"><line x1="1.5" y1="1.5" x2="9.5" y2="9.5" stroke="currentColor" stroke-width="1.4"/><line x1="9.5" y1="1.5" x2="1.5" y2="9.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <section id="login-gate" class="login-gate" aria-labelledby="login-title">
+      <form id="login-form" class="login-card">
+        <img class="login-logo" src="/logo.svg" alt="">
+        <h1 id="login-title">เข้าสู่ระบบ</h1>
+        <p>ใช้บัญชี BlueLink เพื่อเข้าใช้งาน Profile Manager</p>
+        <label class="login-field">
+          <span>ชื่อผู้ใช้งาน</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="username" required autofocus>
+        </label>
+        <label class="login-field">
+          <span>รหัสผ่าน</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </label>
+        <div id="login-error" class="login-error" role="alert" hidden></div>
+        <button id="login-submit" class="button button-primary login-submit" type="submit">เข้าสู่ระบบ</button>
+        <div id="login-loading" class="login-loading" role="status" aria-live="polite" hidden>
+          <strong>กำลังเข้าสู่ระบบ</strong>
+          <div class="bluelink-progress-track login-progress-track" role="progressbar" aria-label="กำลังเข้าสู่ระบบ">
+            <span></span>
+          </div>
+        </div>
+      </form>
+    </section>
+    <main id="app-shell" class="app-shell" aria-hidden="true">
+      <header class="app-header">
+        <div class="brand-block">
+          <img class="brand-logo" src="/logo.svg" alt="">
+          <div>
+            <h1>Chrome Profiles</h1>
+            <p>จัดการ Chrome profiles และ Shopee Cookies</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="collect-cookies-button" class="button button-collect" type="button">
+            <span class="collect-icon" aria-hidden="true">↓</span>
+            ดึง Cookies (ทั้งหมด)
+          </button>
+          <button id="collect-skip-button" class="button button-skip" type="button" hidden>ข้ามไปคิวถัดไป</button>
+          <button id="collect-stop-button" class="button button-stop" type="button" hidden>■ หยุด</button>
+          <button id="collect-remaining-button" class="button button-collect-remaining" type="button">
+            ดึง Cookies ที่เหลือ
+          </button>
+          <select id="collect-mode-select" class="collect-mode" title="โหมดการดึง">
+            <option value="once">ดึงทีเดียว</option>
+            <option value="batch" selected>พักทุก 10 หน้าต่าง</option>
+          </select>
+          <button id="reload-button" class="button button-secondary" type="button">โหลดใหม่</button>
+          <button id="install-extension-button" class="button button-secondary" type="button">
+            ติดตั้ง Extension อัตโนมัติ
+          </button>
+        </div>
+      </header>
+
+      <section id="local-state-panel" class="path-panel" aria-label="Chrome Local State" hidden>
+        <strong>Local State</strong>
+        <code id="local-state-path">กำลังโหลด…</code>
+        <button id="copy-path-button" class="text-button" type="button">คัดลอก path</button>
+      </section>
+
+      <div class="toolbar-stack">
+        <section class="list-toolbar" aria-label="เครื่องมือรายการโปรไฟล์">
+          <button id="select-all-toggle" class="button button-secondary" type="button">เลือกทั้งหมด</button>
+          <label class="profile-search">
+            <span class="sr-only">ค้นหาโปรไฟล์</span>
+            <input id="profile-search" type="search" autocomplete="off" placeholder="ค้นหาชื่อ โปรไฟล์ อีเมล หรือช่อง Shopee…">
+          </label>
+          <label class="sort-control">
+            <span>เรียงตาม</span>
+            <select id="sort-mode">
+              <option value="number">เลขโปรไฟล์ (Default บนสุด)</option>
+              <option value="name-asc" selected>ชื่อ ก–ฮ / A–Z</option>
+              <option value="name-desc">ชื่อ ฮ–ก / Z–A</option>
+            </select>
+          </label>
+          <button id="filter-expired-btn" class="button button-secondary view-filter" type="button" aria-pressed="false" aria-label="เปิดหน้าคุกกี้หมดอายุ" title="เปิดหน้าคุกกี้หมดอายุ" hidden>คุกกี้หมดอายุ</button>
+          <button id="cookie-test-btn" class="button button-secondary view-filter" type="button" aria-pressed="false" aria-label="เปิดหน้าเช็ค Cookies ใน Bluelink" title="ตรวจสอบ Cookie ของร้านทั้งหมดจาก Bluelink">เช็ค Cookies ใน Bluelink</button>
+          <button id="auto-sync-toggle" class="button button-secondary auto-sync-toggle" type="button" aria-pressed="true" hidden>Sync อัตโนมัติ: เปิด</button>
+          <button id="check-extensions-button" class="button button-secondary" type="button">เช็ค Extension (ทั้งหมด)</button>
+        </section>
+
+        <section id="profile-filter-subtoolbar" class="profile-filter-subtoolbar" aria-label="ตัวกรองรายการโปรไฟล์">
+          <label class="cookie-test-filter">
+            <input id="profile-shop-name-fetched" type="checkbox">
+            <span>ดึงชื่อร้านแล้ว</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="profile-shop-name-missing" type="checkbox">
+            <span>ยังไม่ดึงชื่อร้าน</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="profile-bluelink-existing" type="checkbox" disabled>
+            <span>มีร้านในBluelink</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="profile-bluelink-missing" type="checkbox" disabled>
+            <span>ยังไม่มีร้านในBluelink</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="profile-extension-installed" type="checkbox">
+            <span>ร้านที่ติดตั้ง Extension</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="profile-extension-missing" type="checkbox">
+            <span>ร้านที่ไม่ได้ติดตั้ง Extension</span>
+          </label>
+          <button id="add-bluelink-selected" class="button button-secondary button-add-bluelink" type="button" disabled>เพิ่มร้านไป Bluelink (เลือก 0)</button>
+        </section>
+
+        <section id="cookie-test-subtoolbar" class="cookie-test-subtoolbar" aria-label="ควบคุมการทดสอบคุกกี้" hidden>
+          <label id="cookie-test-expired-filter" class="cookie-test-filter">
+            <input id="cookie-test-expired-only" type="checkbox">
+            <span>เฉพาะ Cookie หมดอายุ</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="cookie-test-has-chrome" type="checkbox">
+            <span>แสดงร้านที่มีใน Chrome</span>
+          </label>
+          <label class="cookie-test-filter">
+            <input id="cookie-test-no-chrome" type="checkbox">
+            <span>แสดงร้านที่ไม่มีใน Chrome</span>
+          </label>
+          <span id="cookie-test-controls" class="cookie-test-controls">
+            <button id="cookie-test-stop" class="button cookie-test-stop" type="button">หยุด</button>
+            <button id="cookie-test-remaining" class="button button-secondary" type="button">ดึงร้านที่เหลือ</button>
+            <button id="cookie-test-retry-errors" class="button cookie-test-retry-errors" type="button" hidden>ดึงซ้ำร้านที่ผิดพลาด</button>
+            <button id="cookie-test-restart" class="button button-secondary" type="button">เริ่มดึงใหม่</button>
+          </span>
+        </section>
+      </div>
+
+      <section id="profiles" class="profile-list" aria-live="polite"></section>
+
+      <footer class="status-bar">
+        <span class="status-main">
+          <span id="status-dot" class="status-dot status-ok"></span>
+          <span id="status-text">กำลังเริ่มโปรแกรม…</span>
+        </span>
+        <span id="visible-shop-count" class="shop-count-label" aria-label="จำนวนชื่อร้านที่ปรากฏบนหน้านี้">ชื่อร้านบนหน้านี้ 0 ร้าน</span>
+        <span class="bluelink-connection" aria-live="polite">
+          <span id="app-user" class="app-user" hidden></span>
+          <span id="bluelink-dot" class="status-dot status-error"></span>
+          <span id="bluelink-text">Bluelink ออฟไลน์</span>
+          <button id="bluelink-connect" class="status-action" type="button">เชื่อมต่ออีกครั้ง</button>
+          <button id="app-logout" class="status-action" type="button" hidden>ออกจากระบบ</button>
+        </span>
+        <span id="loaded-label" class="loaded-label">โหลดล่าสุด —</span>
+      </footer>
+    </main>
+
+    <div id="bluelink-summary-modal" class="modal-backdrop" hidden>
+      <div class="modal bluelink-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="bluelink-summary-title" aria-describedby="bluelink-summary-description">
+        <div class="bluelink-summary-content">
+          <span class="bluelink-summary-kicker">ผลตรวจร้านค้าจาก Bluelink</span>
+          <h1 id="bluelink-summary-title">ร้านที่ยังไม่มีใน Bluelink</h1>
+          <strong id="bluelink-summary-count" class="bluelink-summary-count">0</strong>
+          <span class="bluelink-summary-unit">ร้าน</span>
+          <p id="bluelink-summary-description">สามารถกดปุ่มเพิ่มร้านไป Bluelink เพื่อเพิ่มร้านเข้าเว็บ Bluelink</p>
+          <button id="bluelink-summary-close" class="button button-primary" type="button">ตกลง</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="install-modal" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
+        <header class="modal-header">
+          <h2 id="install-title">ติดตั้ง Extension อัตโนมัติ</h2>
+          <button id="install-close" class="icon-button" type="button" aria-label="ปิด">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="install-field">
+            <label>1. เลือกโฟลเดอร์ Extension (โปรแกรมจะคัดลอกไปเก็บถาวร)</label>
+            <div class="install-row">
+              <input id="install-folder" type="text" spellcheck="false" placeholder="เลือกโฟลเดอร์ที่มี manifest.json">
+              <button id="install-browse" class="button button-secondary" type="button">เลือกโฟลเดอร์…</button>
+              <button id="install-scan" class="button button-secondary" type="button">สแกน</button>
+            </div>
+            <div id="install-ext-list" class="install-ext-list"></div>
+          </div>
+
+          <div class="install-field">
+            <div class="install-row install-row-between">
+              <label>2. เลือก Chrome Profile <span id="install-count" class="install-count"></span></label>
+              <div class="install-mini-actions">
+                <button id="install-pick-missing" class="text-button" type="button">เฉพาะที่ยังไม่ถาวร</button>
+                <button id="install-pick-all" class="text-button" type="button">ทั้งหมด</button>
+                <button id="install-pick-none" class="text-button" type="button">ล้าง</button>
+              </div>
+            </div>
+            <div id="install-profile-list" class="install-profile-list"></div>
+          </div>
+
+          <div class="install-field">
+            <label class="install-check"><input id="install-skip" type="checkbox" checked> ข้ามโปรไฟล์ที่ติดตั้งถาวรแล้ว</label>
+            <label class="install-check"><input id="install-close-chrome" type="checkbox" checked> ปิดหน้าต่าง Chrome เมื่อสำเร็จ</label>
+          </div>
+
+          <div class="install-field">
+            <label>ความเร็วการติดตั้ง</label>
+            <div class="install-seg" id="install-speed" role="group" aria-label="ความเร็วการติดตั้ง">
+              <button type="button" class="install-seg-btn active" data-speed="1">Default</button>
+              <button type="button" class="install-seg-btn" data-speed="2">x2</button>
+              <button type="button" class="install-seg-btn" data-speed="3">x3</button>
+              <button type="button" class="install-seg-btn" data-speed="4">x4</button>
+              <button type="button" class="install-seg-btn" data-speed="5">x5</button>
+            </div>
+          </div>
+
+          <div class="install-update-panel">
+            <div>
+              <strong>อัปเดต Extension</strong>
+              <div id="install-update-status" class="install-update-status">กำลังตรวจเวอร์ชัน…</div>
+            </div>
+            <button id="install-update" class="button button-secondary" type="button" disabled>
+              ตรวจอัปเดต
+            </button>
+          </div>
+
+          <pre id="install-log" class="install-log" aria-live="polite"></pre>
+        </div>
+        <footer class="modal-footer">
+          <span id="install-warn" class="install-warn">ระหว่างติดตั้ง อย่าใช้เมาส์/คีย์บอร์ดกับ Chrome</span>
+          <button id="install-stop" class="button button-secondary" type="button" disabled>หยุด</button>
+          <button id="install-run" class="button button-primary" type="button">▶ ติดตั้ง</button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="/session.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

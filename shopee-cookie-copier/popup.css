@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 340px;
+  margin: 0;
+  color: #20242c;
+  background: #fff;
+  font-family: "Segoe UI", Tahoma, "Leelawadee UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+main { display: flex; flex-direction: column; gap: 11px; padding: 14px; }
+
+.head { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; flex: none; border-radius: 9px; }
+.head-text { min-width: 0; }
+.head-text h1 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+.page {
+  margin: 1px 0 0;
+  overflow: hidden;
+  color: #5f6673;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seg { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: #f1f2f5; }
+.seg-btn {
+  flex: 1;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 7px;
+  color: #5f6673;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.seg-btn:hover:not(.active) { background: #e7e9ee; }
+.seg-btn.active { color: #fff; background: #ee4d2d; box-shadow: 0 1px 3px rgba(238, 77, 45, .35); }
+.seg-btn:focus-visible { outline: 2px solid #ee4d2d; outline-offset: 2px; }
+
+.copy {
+  padding: 10px 0;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #ee4d2d;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s, transform .1s;
+}
+.copy:hover:not(:disabled) { background: #d94327; }
+.copy:active:not(:disabled) { transform: translateY(1px); }
+.copy:disabled { opacity: .55; cursor: not-allowed; }
+
+.status { margin: 0; min-height: 16px; color: #1e7a45; font-size: 12px; }
+.status.error { color: #b3271f; }
+
+.sync-status {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #5f6673;
+  background: #f4f5f7;
+  font-size: 11.5px;
+}
+.sync-status.success { color: #1e7a45; background: #e3f5ea; }
+.sync-status.error { color: #b3271f; background: #fde8e6; }
+
+.warning {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #a35a00;
+  background: #fff6e6;
+  font-size: 11px;
+  line-height: 1.5;
+}

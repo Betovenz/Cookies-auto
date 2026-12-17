@@ -1,0 +1,37 @@
+{
+  "name": "bluelink-profile-manager",
+  "version": "1.0.0",
+  "description": "Bluelink Profile Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "node launch-dev.js",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "asia.bluelink.profilemanager",
+    "productName": "Bluelink Profile Manager",
+    "directories": {
+      "output": "../dist-desktop",
+      "buildResources": "."
+    },
+    "files": ["main.js", "preload.js", "logo.ico"],
+    "extraResources": [
+      { "from": "../build/desktop-backend/BluelinkProfileManager/BluelinkProfileManager.exe", "to": "backend/BluelinkProfileManager.exe" },
+      { "from": "../build/desktop-backend/BluelinkProfileManager/_internal", "to": "backend/_internal" },
+      { "from": "../build/desktop-backend/BluelinkProfileManager/shopee-cookie-copier", "to": "backend/shopee-cookie-copier" }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "logo.ico"
+    },
+    "portable": {
+      "artifactName": "BluelinkProfileManager-1.0.0-Portable.exe"
+    }
+  }
+}
